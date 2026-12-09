@@ -12,6 +12,9 @@ Optional:
         - label_set (required)
         - limits (optional, block):
             - max_series (required)
+    - timeouts (block):
+        - create (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -26,6 +29,10 @@ EOT
         max_series = number
       })))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 

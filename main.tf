@@ -19,5 +19,13 @@ resource "aws_prometheus_workspace_configuration" "prometheus_workspace_configur
       }
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      update = timeouts.value.update
+    }
+  }
 }
 
